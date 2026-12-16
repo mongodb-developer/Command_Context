@@ -79,13 +79,13 @@ The demo uses actual Agent Engine registered tools, LangGraph durable workflows,
 
 ## What the demo proves
 
-### 01 — Context across sessions
+### 01  Context across sessions
 
 A caregiver with an active delegation asks for an in-network cardiologist accepting new patients and the associated specialist copay.
 
 Agent Engine orchestrates the context, benefits, and provider-search tools. MongoDB stores a minimal workflow checkpoint containing the specialty, ZIP, actor, member, payer, and consent revision. A fresh Agent Engine session can retrieve the checkpoint without replaying the previous conversation.
 
-### 02 — Memory is not permission
+### 02  Memory is not permission
 
 The same caregiver asks what they searched for earlier. With an active grant, the checkpoint is available.
 
@@ -95,13 +95,13 @@ Revoke the caregiver's consent and repeat the question. The runtime checks the c
 
 Revocation is not deletion: previously stored checkpoints become ineligible under the current grant. Restoring a grant increments its revision; prior revision-scoped checkpoints do not automatically become accessible again.
 
-### 03 — Same agent, different payer capabilities
+### 03  Same agent, different payer capabilities
 
 The same capability tools can produce different results based on payer configuration. The synthetic full-service payer supports benefits, providers, and pharmacy; the other payer supports benefits and providers; the eligibility-only integration exposes a limited eligibility response.
 
 There is no need to maintain a separate model for every payer.
 
-### 04 — Observable agent execution
+### 04  Observable agent execution
 
 Each request exposes the actual Agent Engine execution ID and session ID. Tool decisions are recorded in `audit_events` and correlated with that execution ID, including the actor, member, payer, authorization outcome, reason, consent revision, and timestamp.
 

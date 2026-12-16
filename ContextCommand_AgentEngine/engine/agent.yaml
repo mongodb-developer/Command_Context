@@ -1,0 +1,25 @@
+name: context-command
+entrypoint: agent_context_command.main:app
+framework: langgraph
+version: 0.1.0
+features:
+  durable_workflow: true
+  memory: true
+sandboxes:
+  agent:
+    secrets: ["*"]
+    tools: []
+  tool:
+    secrets: ["*"]
+    tools:
+      - get_consumer_context
+      - get_benefits
+      - find_providers
+      - get_pharmacy
+      - get_memory
+# The local runtime has external Atlas access. Add specific Atlas SRV-resolved
+# hosts on port 27017 before a cloud build; do not deploy this demo as-is.
+network:
+  egress:
+    - fqdn: api.openai.com
+      ports: [443]

@@ -1,0 +1,21 @@
+[project]
+name = "context-command"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+  "agent-engine-sdk-langgraph==0.11.4",
+  "agent-engine-runner-shared==0.11.4",
+  "langchain-openai>=0.3",
+  "pymongo[srv]>=4.8,<5",
+  "python-dotenv>=1,<2",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["agent_context_command"]
+
+[tool.setuptools.package-data]
+agent_context_command = ["SKILLS.md"]

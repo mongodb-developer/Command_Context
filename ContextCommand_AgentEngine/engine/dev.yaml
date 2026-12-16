@@ -1,0 +1,14 @@
+services:
+  playground:
+    port: 3100
+  oe:
+    port: 8100
+  aer:
+    port: 8101
+  tool:
+    port: 8102
+  grpc:
+    port: 50151
+  mongodb:
+    local: false
+    port: 27117

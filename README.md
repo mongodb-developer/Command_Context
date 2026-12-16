@@ -28,8 +28,6 @@ This demonstrates how enterprise AI can maintain context across sessions while e
   <img src="contextcommand-consent-denied.webp" alt="ContextCommand live demonstration: revoked caregiver consent blocks access to previously remembered context, with Agent Engine execution ID and MongoDB audit trace" width="100%"/>
 </p>
 
-*Live demo: consent has been revoked. Agent Engine completes the request with an authorization denial, the context inspector withholds protected data, and the audit trace records the denied request. A completed execution is not the same thing as granted access.*
-
 ## Why ContextCommand?
 
 Frontier models can reason over instructions and call tools, but an enterprise context layer must answer a different set of questions:
